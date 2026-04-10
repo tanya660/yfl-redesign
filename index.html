@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YFL — Young Founders London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #F0EDE6;
+      --text: #1a1a1a;
+      --text-light: #6b6b6b;
+      --blue: #1612d3;
+      --border: rgba(0,0,0,0.08);
+
+      /* 3 FONT SIZES ONLY */
+      --size-lg: clamp(36px, 5vw, 56px);
+      --size-md: 16px;
+      --size-sm: 13px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-size: var(--size-md);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .blue { color: var(--blue); }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: var(--size-md);
+      color: var(--blue);
+    }
+
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--text-light);
+      font-size: var(--size-sm);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 48px 60px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: var(--size-lg);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 800px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    /* MEMBER BADGE */
+    .member-badge {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .member-count {
+      font-size: var(--size-md);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .join-btn {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 32px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 100px;
+      font-size: var(--size-md);
+      font-weight: 600;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .join-btn:hover { opacity: 0.85; }
+    .join-btn svg { width: 14px; height: 14px; }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-wrap::before,
+    .marquee-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .marquee-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg), transparent);
+    }
+    .marquee-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg), transparent);
+    }
+
+    .marquee-label {
+      text-align: center;
+      font-size: var(--size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      animation: marquee 35s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track img {
+      height: 32px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      width: 100%;
+    }
+
+    /* SECTIONS - all centered */
+    .section {
+      padding: 100px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: var(--size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+      margin-bottom: 40px;
+    }
+
+    /* WHO */
+    .section-who { max-width: 900px; padding-top: 160px; }
+
+    .who-heading {
+      font-size: var(--size-lg);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .who-sub {
+      font-size: var(--size-md);
+      line-height: 1.7;
+      color: var(--text-light);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .who-photo {
+      margin-top: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .who-photo img { width: 100%; display: block; }
+
+    /* PILLARS */
+    .pillar-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      text-align: left;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .pillar {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      align-items: baseline;
+    }
+    .pillar:last-child { border-bottom: 1px solid var(--border); }
+
+    .pillar-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .pillar-num {
+      font-size: var(--size-md);
+      color: var(--text-light);
+    }
+
+    .pillar h3 {
+      font-size: var(--size-md);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .pillar p {
+      font-size: var(--size-md);
+      line-height: 1.7;
+      color: var(--text-light);
+    }
+
+    /* STAGES */
+    .stages {
+      padding: 100px 48px 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stages-heading {
+      font-size: var(--size-lg);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 40px;
+    }
+
+    .stages-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .stages-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .stage-pill {
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: var(--size-sm);
+      color: var(--text-light);
+    }
+
+    /* EVENTS */
+    .section-events { padding-top: 20px; }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .event-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .event-card h3 {
+      margin-top: 14px;
+      font-size: var(--size-md);
+      font-weight: 600;
+    }
+
+    .event-card p {
+      margin-top: 4px;
+      font-size: var(--size-sm);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 120px 48px;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: var(--size-lg);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 32px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 100px;
+      font-size: var(--size-md);
+      font-weight: 500;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .cta-btn:hover { opacity: 0.85; }
+    .cta-btn svg { width: 14px; height: 14px; }
+
+    .cta-note {
+      margin-top: 20px;
+      font-size: var(--size-sm);
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 36px 48px;
+      font-size: var(--size-sm);
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links a:first-child, .nav-links a:nth-child(2) { display: none; }
+      .hero { padding: 80px 24px 60px; }
+      .section { padding: 80px 24px; }
+      .pillar { grid-template-columns: 1fr; gap: 8px; }
+      .events-grid { grid-template-columns: 1fr; }
+      .stages { padding: 80px 24px; }
+      .cta { padding: 80px 24px; }
+      footer { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Young Founders London</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfnjjvtfmXfsmjBOoWiuGM1ptyn1T4VJMFRIoIVGpBQexz3xQ/viewform">Apply</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>London's Ambitious Student Founders <em>In One Room</em></h1>
+
+    <div class="member-badge">
+<div class="member-count">300+ Founders</div>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfnjjvtfmXfsmjBOoWiuGM1ptyn1T4VJMFRIoIVGpBQexz3xQ/viewform" class="join-btn">
+        Join Now
+        <svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 18 18"><path d="M5 13L13 5M13 5H6M13 5v7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="marquee-wrap">
+        <div class="marquee-label">Supported by</div>
+        <div class="marquee-track">
+          <img src="https://yfl.lovable.app/assets/supporter-lsesu-Vw0NQCPW.png" alt="LSESU" />
+          <img src="https://yfl.lovable.app/assets/supporter-imperial-DC6t91Z7.png" alt="Imperial" />
+          <img src="https://yfl.lovable.app/assets/supporter-lovable-CkLXaj0Z.png" alt="Lovable" />
+          <img src="https://yfl.lovable.app/assets/supporter-kings-Bud1vrRy.png" alt="Kings" />
+          <img src="https://yfl.lovable.app/assets/supporter-root-ClINYJzS.png" alt="Root" />
+          <img src="https://yfl.lovable.app/assets/supporter-eclub-CxbreE2M.png" alt="E-Club" />
+          <img src="https://yfl.lovable.app/assets/supporter-reading-Bh_veCVq.png" alt="Reading" />
+          <img src="https://yfl.lovable.app/assets/supporter-r-DDPP5jIc.png" alt="Supporter" />
+          <img src="https://yfl.lovable.app/assets/supporter-lsesu-Vw0NQCPW.png" alt="LSESU" />
+          <img src="https://yfl.lovable.app/assets/supporter-imperial-DC6t91Z7.png" alt="Imperial" />
+          <img src="https://yfl.lovable.app/assets/supporter-lovable-CkLXaj0Z.png" alt="Lovable" />
+          <img src="https://yfl.lovable.app/assets/supporter-kings-Bud1vrRy.png" alt="Kings" />
+          <img src="https://yfl.lovable.app/assets/supporter-root-ClINYJzS.png" alt="Root" />
+          <img src="https://yfl.lovable.app/assets/supporter-eclub-CxbreE2M.png" alt="E-Club" />
+          <img src="https://yfl.lovable.app/assets/supporter-reading-Bh_veCVq.png" alt="Reading" />
+          <img src="https://yfl.lovable.app/assets/supporter-r-DDPP5jIc.png" alt="Supporter" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO ARE YFL -->
+  <div class="section section-who" id="about">
+    <div class="section-label">Who are YFL</div>
+    <h2 class="who-heading">Connecting founders <span class="blue">U30</span> who otherwise wouldn't have met.</h2>
+    <p class="who-sub">We're a curated community bringing together the most ambitious student founders in London. We create change through three methods.</p>
+    <div class="who-photo">
+      <img src="https://yfl.lovable.app/assets/event-hackathon-CeaoscEq.jpeg" alt="YFL community at a hackathon" />
+    </div>
+  </div>
+
+  <!-- PILLARS -->
+  <div class="section">
+    <div class="section-label">How we do it</div>
+    <div class="pillar-list">
+      <div class="pillar">
+        <div class="pillar-title">
+          <span class="pillar-num">1.</span>
+          <h3>Connect</h3>
+        </div>
+        <p>Pub nights, curated dinners, and social events designed to spark real friendships between ambitious people.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">
+          <span class="pillar-num">2.</span>
+          <h3>Create</h3>
+        </div>
+        <p>Hackathons, pitch nights, and hands-on sessions where you actually build and ship things together.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">
+          <span class="pillar-num">3.</span>
+          <h3>Commit</h3>
+        </div>
+        <p>Hard weekly runs, co-building sessions, and the accountability that keeps you moving forward.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGES -->
+  <section class="stages">
+    <h2 class="stages-heading">No matter what stage you're at,<br><span class="blue">we want you.</span></h2>
+    <div class="stages-pills">
+      <div class="stages-row">
+        <span class="stage-pill">Idea</span>
+        <span class="stage-pill">MVP</span>
+        <span class="stage-pill">Growing</span>
+      </div>
+      <div class="stages-row">
+        <span class="stage-pill">Funding</span>
+        <span class="stage-pill">Scaling</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <div class="section section-events" id="events">
+    <div class="section-label">Events</div>
+    <div class="events-grid">
+      <div class="event-card">
+        <img src="https://yfl.lovable.app/assets/event-hackathon-CeaoscEq.jpeg" alt="Hackathon" />
+        <h3>YFL x Lovable Hackathon</h3>
+        <p>100+ student founders testing ideas fast and launching quickly.</p>
+      </div>
+      <div class="event-card">
+        <img src="https://yfl.lovable.app/assets/event-runclub-D-Q8ywEU.jpeg" alt="Run Clubs" />
+        <h3>Run Clubs</h3>
+        <p>Saturday morning runs. Founders connecting outside the study room.</p>
+      </div>
+      <div class="event-card">
+        <img src="https://yfl.lovable.app/assets/event-socials-DJV6dwrC.jpeg" alt="Socials" />
+        <h3>Socials</h3>
+        <p>Pub nights, poker, and dinners. Informal settings, ambitious people.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>It's <span class="blue">never too early</span> to apply.</h2>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfnjjvtfmXfsmjBOoWiuGM1ptyn1T4VJMFRIoIVGpBQexz3xQ/viewform" class="cta-btn">
+      Join the Community
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 18 18"><path d="M5 13L13 5M13 5H6M13 5v7"/></svg>
+    </a>
+    <p class="cta-note">Spots are limited to keep the community high-quality.</p>
+  </section>
+
+  <footer>&copy; 2026 Young Founders of London</footer>
+
+</body>
+</html>
